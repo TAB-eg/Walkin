@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkin Dorf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#1d1a1a,#f4efec);--muted:light-dark(#5d5452,#bdb2ae);--soft:light-dark(#eaf4e6,#18241a);--line:light-dark(#eadfdb,#3a302e);--green:#3d8a35;--greend:#2f6f29;--card:light-dark(#ffffff,#1d1918)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font:800 26px/1 Archivo,sans-serif;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--green)}
+.logo small{font:600 18px/1 Archivo,sans-serif;letter-spacing:0;color:var(--greend);margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.b-green{background:var(--green);color:#fff}.b-green:hover{background:var(--greend)}
+.b-white{background:#fff;color:var(--greend)}.b-white:hover{background:#e6f2e2}
+.b-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.b-line:hover{background:rgba(255,255,255,.12)}
+nav .btn{min-height:44px;padding:0 18px}
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:640px;margin-top:16px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.scene{display:block;width:100%;height:clamp(230px,36vw,430px);margin-top:clamp(28px,4vw,48px)}
+.full{margin-left:calc(50% - 50vw);width:100vw;max-width:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{border-top:3px solid var(--green);padding-top:16px}
+.step .ic{width:48px;height:48px;margin-bottom:12px;color:var(--green)}
+.step p{color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.fact{background:var(--soft);border-radius:14px;padding:18px}
+.fact b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:6px}
+.status{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--green);border-radius:18px;padding:24px 28px}
+.status div{max-width:640px}
+.status p{color:var(--muted);margin-top:8px}
+.vor{background:var(--soft)}
+.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.adv>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.adv b{display:block;font:800 18px/1.2 Archivo,sans-serif;margin-bottom:8px}
+.adv p{color:var(--muted)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between}
+@media(min-width:381px){.facts .fact:last-child:nth-child(odd){grid-column:span 2}}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.adv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.logo{font-size:23px}.scene{height:240px}.hero .btn{flex:1 1 100%}}
+@media(max-width:380px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Hauptnavigation"><div class="wrap">
+<a class="logo" href="#start">walkin<span>.</span><small>Dorf</small></a>
+<a class="btn b-green" data-link="dorf">Ein Dorf vorschlagen</a>
+</div></nav>
+
+<main id="start">
+<div class="band hero"><div class="wrap">
+<h1>Der Laden kommt zurück ins Dorf.</h1>
+<p class="lead">Ein kleiner Laden für Orte ohne Laden. Fest im Ort, ohne Personal, rund um die Uhr geöffnet und mit Kaffeespender als Treffpunkt fürs Dorf.</p>
+<div class="row"><a class="btn b-white" data-link="dorf">Ein Dorf vorschlagen</a><a class="btn b-line" href="#so">So würde es funktionieren</a></div>
+<svg class="scene full" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ein Dorf mit Kirche, Häusern und Feldern, davor der Walkin-Container mit Terminal, Ausgabefach und Kaffeespender">
+<defs>
+<linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cbe6"/><stop offset="1" stop-color="#e6f6fb"/></linearGradient>
+<pattern id="rows" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#5c9c4d"/><rect y="15" width="40" height="7" fill="#6eae5c"/></pattern>
+<pattern id="ribs" x="611" y="0" width="9" height="10" patternUnits="userSpaceOnUse"><rect x="0" width="2.5" height="10" fill="#000" fill-opacity=".16"/><rect x="3" width="1.5" height="10" fill="#fff" fill-opacity=".18"/></pattern>
+<g id="person"><rect x="-16" y="-58" width="12" height="58" rx="5" fill="#2a2633"/><rect x="4" y="-58" width="12" height="58" rx="5" fill="#2a2633"/><rect x="-24" y="-132" width="48" height="80" rx="18" fill="#2f6f8f"/><circle cx="0" cy="-152" r="20" fill="#f1c7a5"/><path d="M-20 -164 q20-20 40 0 v-6 q-20-18 -40 0z" fill="#3b2a24"/></g>
+</defs>
+<rect width="1200" height="520" fill="url(#day)"/>
+<circle cx="1060" cy="90" r="44" fill="#ffe08a"/>
+<path d="M0 300 Q300 220 620 290 T1200 260 V520 H0z" fill="#a7d091"/>
+<path d="M0 350 Q360 290 760 340 T1200 320 V520 H0z" fill="#80b86f"/>
+<path d="M0 420 Q400 380 1200 400 V520 H0z" fill="url(#rows)"/>
+<rect x="150" y="150" width="54" height="200" fill="#efe7da"/><path d="M146 152 l31 -82 l31 82z" fill="#6b5e58"/><circle cx="177" cy="190" r="15" fill="#fbf7ee" stroke="#8c7a6c" stroke-width="2.5"/><g stroke="#8c7a6c" stroke-width="1.5"><path d="M177 177.5v3M177 199.5v3M164.5 190h3M186.5 190h3"/></g><line x1="177" y1="190" x2="182" y2="186" stroke="#2a2633" stroke-width="3" stroke-linecap="round"/><line x1="177" y1="190" x2="177" y2="179" stroke="#2a2633" stroke-width="2" stroke-linecap="round"/>
+<rect x="204" y="236" width="120" height="114" fill="#f6efe4"/><path d="M196 240 l68 -52 l68 52z" fill="#6b5e58"/><rect x="250" y="290" width="28" height="60" rx="14" fill="#8c7a6c"/>
+<rect x="360" y="290" width="100" height="74" fill="#f6efe4"/><path d="M350 294 l60 -46 l60 46z" fill="#c4472f"/><rect x="380" y="312" width="22" height="22" fill="#9cc6d9"/><rect x="420" y="312" width="22" height="22" fill="#9cc6d9"/>
+<rect x="480" y="308" width="86" height="64" fill="#fbf4ea"/><path d="M470 312 l53 -40 l53 40z" fill="#b13d29"/><rect x="500" y="328" width="20" height="20" fill="#9cc6d9"/>
+<rect y="440" width="1200" height="80" fill="#d8cdb8"/><rect y="440" width="1200" height="10" fill="#c7bba3"/>
+<ellipse cx="820" cy="446" rx="230" ry="12" fill="#6f6550" opacity=".4"/>
+<rect x="600" y="236" width="420" height="208" rx="4" fill="#efe3cb"/>
+<rect x="608" y="244" width="404" height="192" fill="url(#ribs)"/>
+<g stroke="#5b3b25" stroke-width="8" stroke-linecap="square" fill="none"><rect x="604" y="240" width="412" height="200"/><path d="M760 240 V440 M940 240 V440"/><path d="M604 440 L650 394 M756 440 L712 394 M764 440 L808 396 M936 440 L892 396" stroke-width="6"/><path d="M604 392 H936" stroke-width="6"/></g>
+<g fill="#4a4f55" stroke="#2b2e32" stroke-width="2"><rect x="598" y="234" width="20" height="18" rx="2"/><rect x="1002" y="234" width="20" height="18" rx="2"/><rect x="598" y="428" width="20" height="18" rx="2"/><rect x="1002" y="428" width="20" height="18" rx="2"/></g>
+<rect x="588" y="224" width="444" height="16" rx="4" fill="#3f2a1a"/>
+<g><path d="M628 226 l0 -14 M706 226 l0 -14 M784 226 l0 -14 M862 226 l0 -14" stroke="#6b737a" stroke-width="4"/><path d="M620 186 L692 206 V222 L620 202z" fill="#1f3a5c" stroke="#9fb8d4" stroke-width="2"/><path d="M698 186 L770 206 V222 L698 202z" fill="#1f3a5c" stroke="#9fb8d4" stroke-width="2"/><path d="M776 186 L848 206 V222 L776 202z" fill="#1f3a5c" stroke="#9fb8d4" stroke-width="2"/><path d="M854 186 L926 206 V222 L854 202z" fill="#1f3a5c" stroke="#9fb8d4" stroke-width="2"/><path d="M932 186 L1004 206 V222 L932 202z" fill="#1f3a5c" stroke="#9fb8d4" stroke-width="2"/></g>
+<g transform="translate(-66 0)"><rect x="1022" y="300" width="48" height="104" rx="6" fill="#2b2430"/><rect x="1030" y="310" width="32" height="14" rx="3" fill="#7fd3ff"/><rect x="1032" y="346" width="28" height="36" rx="4" fill="#15111a"/><path d="M1038 362 h16 l-2 16 h-12z" fill="#fff"/></g>
+<rect x="812" y="250" width="126" height="38" rx="6" fill="#3d8a35"/><text x="875" y="277" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="24" fill="#fff">walkin</text>
+<rect x="648" y="274" width="69" height="104" rx="8" fill="#16191c" stroke="#8a9298" stroke-width="3"/><rect x="654" y="280" width="57" height="92" rx="3" fill="#1d6fb0"/><rect x="659" y="285" width="47" height="7" rx="3" fill="#fff"/><rect x="659" y="296" width="30" height="4" rx="2" fill="#bfe3ff"/><rect x="659" y="342" width="47" height="14" rx="7" fill="#ffd75e"/><rect x="659" y="360" width="47" height="4" rx="2" fill="#bfe3ff"/><g fill="#bfe3ff"><rect x="659" y="306" width="22" height="14" rx="2"/><rect x="684" y="306" width="22" height="14" rx="2"/><rect x="659" y="324" width="22" height="14" rx="2"/><rect x="684" y="324" width="22" height="14" rx="2"/></g>
+<rect x="820" y="310" width="110" height="70" rx="6" fill="#ffd75e"/><path d="M856 380 l4-36 h30 l4 36z" fill="#c99a62"/><path d="M862 344 q13-14 26 0" fill="none" stroke="#8c6438" stroke-width="3"/>
+<rect x="1156" y="300" width="8" height="140" fill="#5e6870"/><circle cx="1160" cy="294" r="24" fill="#ffd400"/><text x="1160" y="305" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="28" fill="#1d8a3a">H</text>
+<rect x="1110" y="396" width="80" height="10" rx="3" fill="#8c6438"/><rect x="1116" y="406" width="6" height="34" fill="#6b4c2c"/><rect x="1178" y="406" width="6" height="34" fill="#6b4c2c"/>
+<use href="#person" x="560" y="458"/>
+<use href="#person" x="1104" y="458"/>
+</svg>
+</div></div>
+
+<div class="band" id="so"><div class="wrap">
+<h2>So würde es funktionieren</h2>
+<div class="steps">
+<div class="step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="28" rx="4" fill="currentColor"/><rect x="11" y="11" width="26" height="6" rx="3" fill="#fff"/><rect x="11" y="21" width="16" height="5" rx="2.5" fill="#cfe8c8"/><rect x="20" y="34" width="8" height="8" fill="currentColor"/></svg><h3>Am Terminal auswählen</h3><p>Direkt am Terminal am Container. Keine App nötig.</p></div>
+<div class="step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="26" rx="5" fill="currentColor"/><rect x="4" y="18" width="40" height="6" fill="#1d1a1a"/><rect x="10" y="29" width="14" height="4" rx="2" fill="#fff"/></svg><h3>Bargeldlos bezahlen</h3><p>Mit Karte oder Handy, ohne Kasse. Im Container wird deine Tüte automatisch gepackt.</p></div>
+<div class="step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 44 l3 -30 h22 l3 30z" fill="currentColor"/><path d="M17 14 q7 -12 14 0" fill="none" stroke="#1d1a1a" stroke-width="3"/></svg><h3>Tüte mitnehmen</h3><p>Dein Einkauf kommt in einer Papiertüte aus dem Ausgabefach.</p></div>
+</div>
+<div class="facts">
+<div class="fact"><b>Für welche Orte</b>Dörfer ohne Lebensmittelmarkt, mit mindestens 15 Minuten bis zum nächsten Supermarkt.</div>
+<div class="fact"><b>Für wen</b>Vor allem Ältere ohne Auto und Pendler, die spät heimkommen.</div>
+<div class="fact"><b>Dorftreffpunkt</b>Ein Kaffeespender an der Seite macht den Container zum Platz, an dem man sich trifft.</div>
+<div class="fact"><b>24/7 offen</b>Der Container ist rund um die Uhr geöffnet, an sieben Tagen die Woche.</div>
+<div class="fact"><b>Euer Dorf bestimmt mit</b>Immer das Wichtigste für den Alltag, mit weniger Auswahl als im Supermarkt. Fehlt dir etwas, wünschst du es dir. Fragen genug danach, kommt es ins Sortiment.</div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="status"><div><h3>Stand: Test geplant</h3><p>Den Container gibt es noch nicht. Zuerst wollen wir einmal pro Woche an einen festen Abholpunkt in einer Gemeinde liefern. Den passenden Ort suchen wir noch.</p></div><a class="btn b-green" data-link="dorf">Ein Dorf vorschlagen</a></div>
+</div></div>
+
+<div class="band vor"><div class="wrap">
+<h2>Unternehmensvorteile</h2>
+<div class="adv">
+<div><b>Einfach skalierbar</b><p>Der Container ist in Serie herstellbar, wie ein Teil vom Fließband. Er muss nicht für jeden Ort neu geplant werden wie ein gebauter Laden.</p></div>
+<div><b>Solar-Selbstversorgung</b><p>Der Container versorgt sich hauptsächlich selbst mit Solarstrom. Ein Starkstromanschluss deckt lange Phasen ohne Sonne ab.</p></div>
+<div><b>Einfach versetzbar</b><p>Der Container lässt sich einfach in ein anderes Dorf oder an einen anderen Ort stellen, zum Beispiel wenn sich ein Standort nicht lohnt.</p></div>
+</div>
+</div></div>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+<span><b>walkin.</b> Walkin ist ein Studentenprojekt im Rahmen des Studiums an der Hochschule Bremerhaven, umgesetzt in der TAB eG. Die Hochschule ist weder Betreiber noch Geldgeber.</span>
+<span>Walkin Dorf ist ein Konzept und noch nicht in Betrieb.</span>
+</div></footer>
+
+<script>
+{
+const DORF='https://docs.google.com/forms/d/e/1FAIpQLSeH0sYqcJymaxx-EcQKOaLwcKAG5aUBIDUa-T7XfiYNDb2pLQ/viewform';
+document.querySelectorAll('[data-link=dorf]').forEach(a=>{a.href=DORF;a.target='_blank';a.rel='noopener'});
+}
+</script>
+</body>
+</html>
